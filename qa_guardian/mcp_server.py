@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from typing import ClassVar
 
 from qa_guardian.openapi_auditor import audit_openapi
 
@@ -12,7 +13,7 @@ from qa_guardian.openapi_auditor import audit_openapi
 class MCPQAGuardianServer:
     """Minimal, deterministic Model Context Protocol (MCP) JSON-RPC tool dispatcher."""
 
-    TOOLS: list[dict[str, object]] = [
+    TOOLS: ClassVar[list[dict[str, object]]] = [
         {
             "name": "audit_openapi_spec",
             "description": "Audit an OpenAPI 3.x JSON specification and return contract warnings and generated test cases.",
